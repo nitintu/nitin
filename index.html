@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#090a16" />
+    <title>Nitin T.U. — Frontend Developer</title>
+    <meta
+      name="description"
+      content="Frontend developer in Bengaluru building enterprise applications, AI tools and local-first software with Angular, React and TypeScript."
+    />
+    <link rel="icon" href="alien.svg" />
+    <link rel="preload" href="dusk.png" as="image" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="app.js"></script>
+    <script defer src="scene.min.js"></script>
+  </head>
+  <body>
+    <svg hidden xmlns="http://www.w3.org/2000/svg">
+      <symbol id="down" viewBox="0 0 24 24">
+        <path d="M12 4v16m-7-7 7 7 7-7" />
+      </symbol>
+      <symbol id="download" viewBox="0 0 24 24">
+        <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" />
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24">
+        <path d="M5 19 19 5M6 5h13v13" />
+      </symbol>
+      <symbol id="mail" viewBox="0 0 24 24">
+        <rect x="2" y="4" width="20" height="16" rx="3" />
+        <path d="m3 6 9 7 9-7" />
+      </symbol>
+      <symbol id="sound" viewBox="0 0 24 24">
+        <path d="M3 9h4l5-5v16l-5-5H3z" />
+        <path class="off" d="m16 10 5 5m0-5-5 5" />
+        <path class="on" d="M16 8q4 4 0 8m3-11q7 7 0 14" />
+      </symbol>
+    </svg>
+    <a class="skip" href="#work">Skip to work</a>
+    <main>
+      <section id="home">
+        <header class="wrap">
+          <a class="brand" href="#home"
+            ><img src="alien.svg" alt="" width="36" height="32" />nitin<span
+              >.dev</span
+            ></a
+          >
+          <nav aria-label="Main">
+            <a href="#home" aria-current="page">Home</a><a href="#work">Work</a
+            ><a href="#experience">Experience</a><a href="#about">About</a>
+          </nav>
+          <a class="btn resume" href="NitinResume.pdf" download
+            >Resume <svg><use href="#download" /></svg
+          ></a>
+        </header>
+        <div class="scene">
+          <button
+            hidden
+            id="sun"
+            aria-label="Moonlight"
+            aria-pressed="false"
+            data-hint="Switch to night"
+          ></button>
+        </div>
+        <div class="intro wrap">
+          <div class="hello"><span aria-hidden="true">👋</span> Hey, I'm</div>
+          <h1>Nitin T.U<span>.</span></h1>
+          <div class="role">
+            Frontend Developer<span aria-hidden="true">_</span>
+          </div>
+          <p>
+            I build interfaces for complex work, from reviewing invoices to
+            running AI tools offline.
+          </p>
+          <div class="actions">
+            <a class="btn primary" href="#work"
+              >View work <svg><use href="#down" /></svg
+            ></a>
+            <a class="btn" href="#contact"
+              ><svg><use href="#mail" /></svg> Get in touch</a
+            >
+          </div>
+        </div>
+        <div class="status wrap">
+          <div class="location">
+            <i></i>Bengaluru, India <span>/</span> <time></time>
+          </div>
+          <button id="audio" aria-pressed="false">
+            <svg><use href="#sound" /></svg><span>Sound off</span>
+          </button>
+        </div>
+      </section>
+      <section class="wrap block" id="work">
+        <div class="heading">
+          <h2>Selected work</h2>
+          <button id="expand" aria-expanded="false" aria-controls="projects">
+            View all projects <svg><use href="#down" /></svg>
+          </button>
+        </div>
+        <div id="projects"></div>
+      </section>
+      <section class="wrap block" id="experience">
+        <h2>Experience</h2>
+        <article>
+          <time>Sep 2025 – Present</time>
+          <div>
+            <h3>Angular Developer</h3>
+            <strong>Jakson Green / Energxiq Innovations</strong>
+            <p>
+              I build invoice, document and site operations portals using
+              Angular Signals, reusable forms and role-based access. I also work
+              on login flows with React, Next.js and Keycloak.
+            </p>
+          </div>
+        </article>
+        <article>
+          <time>Aug 2023 – Sep 2025</time>
+          <div>
+            <h3>Junior Software Developer</h3>
+            <strong>Tekafforde Solutions</strong>
+            <p>
+              I built Vue.js dashboards for live monitoring, connected them to
+              WebSockets and developed REST APIs with Node.js and Spring Boot.
+            </p>
+          </div>
+        </article>
+        <article>
+          <time>May – Aug 2023</time>
+          <div>
+            <h3>WordPress Developer</h3>
+            <strong>Conscious Living</strong>
+            <p>
+              I maintained a production website and customized responsive pages,
+              themes and plugins.
+            </p>
+          </div>
+        </article>
+      </section>
+      <section class="wrap block" id="about">
+        <h2>About me</h2>
+        <div class="bio">
+          <div>
+            <p>
+              I'm Nitin, a frontend developer based in Bengaluru. I like working
+              on the parts of software where a small design decision can save
+              someone a lot of effort, like reviewing a misread invoice or
+              tracking a long-running AI request.
+            </p>
+            <p>
+              Outside my enterprise work, I explore local-first software and
+              tools that give people control over what AI can do on their
+              behalf.
+            </p>
+          </div>
+          <div>
+            <strong>Toolkit</strong>
+            <p>
+              Angular · React · Next.js · Vue.js · TypeScript · Node.js · Python
+              · FastAPI · PostgreSQL
+            </p>
+            <strong>Education</strong>
+            <p>
+              B.Tech in Computer Science & Engineering (AI & ML)<br />D. Y.
+              Patil International University, Pune · 2023
+            </p>
+          </div>
+        </div>
+      </section>
+      <footer class="wrap block" id="contact">
+        <h2>Get in touch</h2>
+        <a href="mailto:nitintharayil2000@gmail.com"
+          >nitintharayil2000@gmail.com <svg><use href="#arrow" /></svg
+        ></a>
+        <div>
+          <a href="https://github.com/nitintu"
+            >GitHub <svg><use href="#arrow" /></svg></a
+          ><a href="#home"
+            >Back to top <svg class="up"><use href="#down" /></svg
+          ></a>
+        </div>
+      </footer>
+    </main>
+    <dialog aria-labelledby="title">
+      <button aria-label="Close details">×</button><small></small>
+      <h3 id="title"></h3>
+      <p></p>
+      <strong></strong>
+    </dialog>
+  </body>
+</html>
