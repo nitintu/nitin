@@ -3,3 +3,4 @@ tools/*.png
 *.log
 dist/
 portfolio.zip
+release/

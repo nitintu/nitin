@@ -6,9 +6,6 @@
     "start": "http-server dist -a 127.0.0.1 -p 4200 -c-1",
     "test": "python tools/check.py"
   },
-  "dependencies": {
-    "three": "^0.187.0"
-  },
   "devDependencies": {
     "esbuild": "^0.28.2",
     "http-server": "^14.1.1",
