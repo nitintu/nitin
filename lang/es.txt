@@ -1,0 +1,316 @@
+Ir a los proyectos
+Inicio
+Proyectos
+Experiencia
+Sobre mí
+Cómo se hizo
+Contacto
+Estilo
+Currículum
+Hola, soy
+Desarrollador frontend
+Creo interfaces para trabajos complejos, desde revisar facturas hasta usar herramientas de IA sin conexión.
+Ver proyectos
+Contactar
+Bengaluru, India
+Sonido apagado
+Sonido activado
+
+Proyectos destacados
+Ver todos los proyectos
+Mostrar menos
+Todos
+Empresa
+IA y herramientas
+Apps
+Juegos
+{} proyectos
+{} proyecto
+Busca por nombre, función o herramienta
+No hay nada por aquí. Prueba otra palabra.
+Borrar búsqueda
+Funciones principales
+Copiar enlace
+Profesional
+Personal
+En desarrollo
+Prototipo
+
+Sep 2025 – Actualidad
+Ago 2023 – Sep 2025
+May – Ago 2023
+Desarrollador Angular
+Desarrollador de software júnior
+Desarrollador WordPress
+Creo portales de facturas, documentos y operaciones de obra con Angular Signals, formularios reutilizables y acceso por roles. También trabajo en flujos de inicio de sesión con React, Next.js y Keycloak.
+Creé paneles en Vue.js para seguimiento en vivo, los conecté a WebSockets y desarrollé API REST con Node.js y Spring Boot.
+Mantuve un sitio web en producción y personalicé páginas adaptables, temas y plugins.
+
+Sobre mí
+Soy Nitin, desarrollador frontend en Bengaluru. Me gusta trabajar en las partes del software donde una pequeña decisión de diseño puede ahorrarle mucho esfuerzo a alguien, como revisar una factura mal leída o seguir una petición de IA que tarda.
+Fuera del trabajo, exploro software que funciona en el propio equipo y herramientas que dan a las personas control sobre lo que la IA hace en su nombre.
+Herramientas
+Formación
+B.Tech en Ciencias de la Computación e Ingeniería (IA y ML)
+Constelación de proyectos
+Cada estrella es un proyecto, unido a las herramientas con las que lo hice.
+Apunta a una estrella o herramienta y haz clic para abrirla.
+
+Cómo hice esta página
+HTML, CSS y JavaScript sin más, con WebGL para el paisaje de arriba. Sin framework, porque la página no lo necesita.
+El shader de píxeles
+El atardecer son cinco imágenes planas a distintas profundidades, dibujadas a 720 × 350 y ampliadas con bordes duros. Un solo shader se ocupa del sol, la luz de la luna, las ondas del lago y los bloques que se desprenden al desplazarte.
+Primera vista más rápida
+Primero aparece un atardecer fijo, y el animado lo sustituye cuando la página está lista. Se dibuja en un hilo en segundo plano, así que no frena el desplazamiento. Cambiar Three.js por un pequeño motor propio eliminó casi toda la descarga. El mundo 3D sí usa Three.js, y solo se descarga al activarlo.
+Prueba móvil de Lighthouse 13.9 en una copia local, diciembre de 2026. Medianas de 9 pruebas antes y 19 después. Antes, las notas iban de 71 a 88. Después, 14 pruebas dieron 99 o 100 y cinco dieron entre 73 y 84.
+Antes
+Después
+Nota de rendimiento
+Página bloqueada
+Script de portada
+Página completa, comprimida
+Movimiento reducido
+Si tu dispositivo pide menos movimiento, el paisaje se queda quieto, el contenido aparece sin deslizarse y no hay fuegos artificiales ni estrellas fugaces. También se quitan las metas e insignias que los necesitan, para que todo se pueda completar.
+Uso con teclado
+Todos los proyectos se pueden abrir sin ratón, y el foco siempre se ve.
+Abrir el menú
+Moverse entre proyectos abiertos
+Cambiar entre día y noche
+Probar el siguiente estilo
+Leer la página en voz alta
+Cerrar cualquier ventana
+100 estilos, una página
+Cada estilo es el mismo HTML con otras variables, más una receta corta con la que se dibujan el jardín, la constelación, los iconos y el mundo 3D. Si eliges tus colores, un script ajusta el texto hasta llegar al menos a un contraste de 4,5:1. Cada estilo se diseñó una vez, para el día o para la noche. La otra mitad la calcula la compilación, y el sol del dibujo cambia entre ambas.
+Pruebas automáticas
+Un script de Playwright abre la página en cinco anchos: 1440, 1024, 768, 390 y 320 píxeles. En cada uno comprueba que nada se salga por los lados, prueba todos los filtros y abre todos los proyectos:
+. Otras pruebas cubren el menú, la búsqueda, los enlaces, los juegos, el jardín, los idiomas, los 100 estilos, sus mundos 3D y lo que pasa cuando falta WebGL.
+
+Copiar correo
+Enviar una postal sobre
+Un puesto
+Un proyecto
+Solo saludar
+Enviar postal
+Se abre en tu app de correo
+Volver arriba
+Correo copiado
+¿Un descanso? Ayuda al alien a aplastar bichos.
+Jugar
+Encuentra las parejas y conoce mis proyectos.
+Abrir
+Invasores Bug
+Parejas de logos
+Diario del explorador
+{} de {} insignias conseguidas.
+Insignia conseguida: {}
+Empezar
+Muévete con ← → o arrastra. El disparo es automático.
+Nueva ronda
+Jugadas
+
+Planta 3 cosas
+Trae el mediodía
+Habla con el alien
+Lanza un fuego artificial
+Atrapa un ovni
+Noche
+Día
+Defender el jardín
+Plantar
+Fuegos
+Saludar
+Tiempo: despejado
+Tiempo: lluvia
+Tiempo: nieve
+Vaciar jardín
+{}: hecho
+Todas las metas cumplidas. ¡Disfruta del arcoíris!
+
+Puntos
+Récord
+Oleada
+Vidas
+Monedas
+Bláster
+Hielo
+Cohete
+Tesla
+Disparos rápidos a un objetivo
+Frena todo lo que está cerca
+Lento, pero da a todo un grupo
+El rayo salta entre enemigos
+Alien más fuerte: {}
+Llamar a los pájaros
+Pájaros listos en {}
+Siguiente oleada
+Velocidad ×2
+Pausa
+Continuar
+Salir
+Toca un cuadro del suelo para construir una torreta
+Faltan monedas. Esto cuesta {}.
+Mejorar por {}
+Vender por {}
+Nivel máximo
+Oleada {} superada
+Llega un jefe: {}
+¡{} ha caído! +{} monedas
+El jardín ha caído
+Hiciste {} puntos y llegaste a la oleada {}.
+¡Nuevo récord!
+Otra vez
+Volver al jardín
+Megabicho
+Ovni tormenta
+La Fecha Límite
+
+¡Hola, humano!
+Arrastra el sol. A ver si te atreves.
+Toca el suelo. Crecen cosas.
+Hay tres estrellas escondidas en esta página.
+Pulsa / para el menú secreto.
+También salgo en Invasores Bug.
+Esa postal no se va a escribir sola.
+Miau. Significa contrata a Nitin.
+Duermo la siesta sobre el servidor.
+Bip. Regando plantas.
+Cero errores encontrados. Bip.
+¡No puedo parar! ¡Hoy se publica!
+Salto, salto, publicado.
+¡Mi hermano mayor lucha contra bichos!
+Pulsa Defender. Necesitamos ayuda.
+¿Página lenta? No en mi turno.
+Vine por la lechuga.
+Cuidado, código afilado.
+Solo muerdo bichos.
+
+Cazaestrellas
+Encuentra las tres estrellas escondidas
+Jardinero
+Cumple todas las metas del jardín
+Defensor
+Vence a un jefe en el jardín
+Aplastabichos
+Consigue 300 puntos en Invasores Bug
+Buena memoria
+Completa una ronda de Parejas de logos
+Mirando estrellas
+Abre un proyecto desde la constelación
+Mente curiosa
+Mira cinco proyectos distintos
+Búho nocturno
+Haz clic en el sol y pasa a la luz de la luna
+Buen oído
+Activa el sonido
+Cambiaformas
+Prueba diez estilos de página
+Cazagemas
+Recoge todas las gemas del mundo 3D
+Viajero espacial
+Vuela hasta el final del mundo 3D
+Pide un deseo
+Haz clic en el cielo de arriba
+
+Estilos
+Colores
+Diseño
+Ningún estilo coincide.
+Paleta
+Elige tu color
+Claro u oscuro
+El del estilo
+Claro
+Oscuro
+Elige tu fondo
+Diseño de proyectos
+Mezclas listas
+Forma de tarjeta
+Ilustración animada
+Salón de estilos
+Todos los aspectos que puede tener esta página, en fotos. Elige uno y cambia todo el sitio.
+Entrar al salón
+Cerrar el salón
+Vista
+Muro
+Espiral
+Cuadrícula
+Usar este estilo
+Arrastra para girarlo, desplázate para moverlo
+Salón
+No se pudo descargar el salón. Inténtalo de nuevo.
+Al azar
+Restablecer
+Buscar entre 100 estilos
+
+Sin resultados
+¿Adónde vamos?
+Ir a
+Hacer
+Proyecto
+Jugar a Invasores Bug
+Sorpréndeme con un proyecto
+Activar o apagar el sonido
+Copiar dirección de correo
+Descargar currículum
+Ver todos los proyectos
+Entrar al mundo 3D
+Cambiar estilo y colores
+Abrir menú
+Cerrar menú
+Cambiar estilo
+Proyecto anterior
+Proyecto siguiente
+Cerrar detalles
+Buscar proyectos
+
+Idioma
+Leer en voz alta
+Idioma y lectura en voz alta
+Leer esta página
+Detener
+Anterior
+Siguiente
+Voz
+Velocidad
+Más idiomas
+Los detalles de los proyectos están en inglés.
+Traducir el resto en este dispositivo
+Traducido por tu navegador, en este dispositivo
+Abre Google Translate en otra pestaña
+Este dispositivo no tiene voz para este idioma.
+No se pudo cargar ese idioma. Inténtalo otra vez.
+
+Gestión y revisión de facturas de proveedores.
+Un espacio de ingeniería con IA sin conexión.
+Un espacio local para candidaturas de empleo.
+Revisión de código con IA local en VS Code.
+Auditorías de calidad para portales con sesión.
+Una extensión del navegador para depurar en local.
+Un estudio visual que exporta código de aplicaciones.
+De documentos subidos a diseños editables.
+Haz preguntas sobre PDF y hojas de cálculo.
+Un archivo local para investigar en la web.
+Una interfaz para peticiones de IA asíncronas.
+Respuestas claras sobre operaciones solares.
+Flujos de documentos conectados al correo.
+Permisos, incidentes y auditorías de seguridad.
+Registros de calidad y aprobaciones de obra.
+Avance de obra, del terreno al panel.
+Recogida de datos e informes de sostenibilidad.
+Alquiler de equipos, facturación y cobros.
+Sala de control para producir hidrógeno verde.
+Seguimiento y mantenimiento de plantas solares.
+Presupuestos y gastos de plantas de energía.
+Control de existencias en plantas solares.
+Una vista 3D del avance de obras solares.
+Una plataforma de bádminton en tiempo real.
+Operaciones configurables para varias organizaciones.
+Planificación de proyectos con acciones de IA confirmadas.
+Reservas y facturas para pequeños negocios.
+Citas para equipos de servicio.
+Aprende algo y luego enséñalo.
+Un CRM de escritorio privado para orientadores.
+Un juego de pesca y vela con historia.
+Un RPG de cultivación sin conexión.
+Un RPG de texto que acepta cualquier acción.
+Un simulador de vida en texto en el mundo de John Wick.

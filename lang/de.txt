@@ -1,0 +1,316 @@
+Zu den Projekten springen
+Start
+Projekte
+Erfahrung
+Über mich
+Machart
+Kontakt
+Stil
+Lebenslauf
+Hey, ich bin
+Frontend-Entwickler
+Ich baue Oberflächen für komplexe Arbeit, von der Rechnungsprüfung bis zu KI-Werkzeugen ohne Internet.
+Projekte ansehen
+Kontakt aufnehmen
+Bengaluru, Indien
+Ton aus
+Ton an
+
+Ausgewählte Projekte
+Alle Projekte ansehen
+Weniger zeigen
+Alle
+Unternehmen
+KI & Werkzeuge
+Apps
+Spiele
+{} Projekte
+{} Projekt
+Nach Name, Funktion oder Werkzeug suchen
+Hier ist nichts. Versuch ein anderes Wort.
+Suche löschen
+Wichtige Funktionen
+Link kopieren
+Beruflich
+Privat
+In Entwicklung
+Prototyp
+
+Sep. 2025 – heute
+Aug. 2023 – Sep. 2025
+Mai – Aug. 2023
+Angular-Entwickler
+Junior-Softwareentwickler
+WordPress-Entwickler
+Ich baue Portale für Rechnungen, Dokumente und Baustellen mit Angular Signals, wiederverwendbaren Formularen und Zugriff nach Rollen. Außerdem arbeite ich an Anmeldeabläufen mit React, Next.js und Keycloak.
+Ich habe Vue.js-Dashboards für die Live-Überwachung gebaut, sie an WebSockets angebunden und REST-APIs mit Node.js und Spring Boot entwickelt.
+Ich habe eine laufende Website gepflegt und responsive Seiten, Themes und Plugins angepasst.
+
+Über mich
+Ich bin Nitin, Frontend-Entwickler aus Bengaluru. Ich arbeite gern an den Stellen, an denen eine kleine Designentscheidung jemandem viel Mühe spart, etwa beim Prüfen einer falsch gelesenen Rechnung oder beim Verfolgen einer langen KI-Anfrage.
+Neben der Arbeit für Unternehmen beschäftige ich mich mit Software, die lokal läuft, und mit Werkzeugen, bei denen Menschen bestimmen, was KI für sie tun darf.
+Werkzeuge
+Ausbildung
+B.Tech in Informatik (KI & ML)
+Projekt-Sternbild
+Jeder Stern ist ein Projekt, verbunden mit den Werkzeugen dahinter.
+Zeig auf einen Stern oder ein Werkzeug und klick, um es zu öffnen.
+
+So ist diese Seite gebaut
+Einfaches HTML, CSS und JavaScript, dazu WebGL für die Landschaft oben. Kein Framework, weil die Seite keines braucht.
+Der Pixel-Shader
+Der Sonnenuntergang besteht aus fünf flachen Bildern in verschiedenen Tiefen, gezeichnet in 720 × 350 und mit harten Kanten vergrößert. Ein einziger Shader macht die Sonne, das Mondlicht, die Wellen auf dem See und die Blöcke, die beim Scrollen abbrechen.
+Schnellerer erster Eindruck
+Zuerst erscheint ein stehendes Bild, das animierte ersetzt es, sobald die Seite bereit ist. Es wird in einem Hintergrund-Thread gezeichnet und kann das Scrollen nicht aufhalten. Ein kleiner eigener Renderer statt Three.js hat den größten Teil des Downloads eingespart. Die 3D-Welt nutzt Three.js und lädt erst, wenn du sie einschaltest.
+Mobiler Lighthouse-13.9-Test an einer lokalen Kopie, Dezember 2026. Mediane aus 9 Läufen vorher und 19 nachher. Vorher lagen die Werte zwischen 71 und 88. Nachher erreichten 14 Läufe 99 oder 100 und fünf 73 bis 84.
+Vorher
+Nachher
+Leistungswert
+Seite blockiert
+Skript für den Kopfbereich
+Ganze Seite, komprimiert
+Weniger Bewegung
+Wenn dein Gerät weniger Bewegung wünscht, bleibt die Landschaft stehen, Inhalte erscheinen ohne Gleiten, und Feuerwerk und Sternschnuppen entfallen. Ziele und Abzeichen, die sie brauchen, entfallen auch, damit alles schaffbar bleibt.
+Bedienung per Tastatur
+Jedes Projekt lässt sich ohne Maus öffnen, und der Fokus ist immer sichtbar.
+Menü öffnen
+Zwischen offenen Projekten wechseln
+Zwischen Tag und Nacht wechseln
+Nächsten Stil ausprobieren
+Seite vorlesen
+Fenster schließen
+100 Stile, eine Seite
+Jeder Stil ist dasselbe HTML mit anderen Variablen und einem kurzen Rezept, nach dem Garten, Sternbild, Projektsymbole und 3D-Welt gezeichnet werden. Wählst du eigene Farben, passt ein Skript den Text an, bis er mindestens 4,5:1 Kontrast hat. Jeder Stil wurde einmal entworfen, für den Tag oder für die Nacht. Die andere Hälfte berechnet der Build, und die Sonne im Bild wechselt dazwischen.
+Automatische Tests
+Ein Playwright-Skript öffnet die Seite in fünf Breiten: 1440, 1024, 768, 390 und 320 Pixel. Jedes Mal prüft es, dass nichts seitlich übersteht, probiert jeden Filter und öffnet alle Projekte:
+. Weitere Tests prüfen das Menü, die Suche, Projektlinks, die Spiele, den Garten, die Sprachen, alle 100 Stile, ihre 3D-Welten und was ohne WebGL passiert.
+
+E-Mail kopieren
+Postkarte schicken zu
+Eine Stelle
+Ein Projekt
+Nur mal Hallo
+Postkarte senden
+Öffnet sich in deiner E-Mail-App
+Nach oben
+E-Mail kopiert
+Pause nötig? Hilf dem Alien, Bugs zu zerquetschen.
+Spielen
+Finde die Paare und lerne meine Projekte kennen.
+Öffnen
+Bug Invaders
+Logo-Paare
+Entdecker-Logbuch
+{} von {} Abzeichen verdient.
+Abzeichen verdient: {}
+Start
+Beweg dich mit ← → oder zieh. Geschossen wird automatisch.
+Neue Runde
+Züge
+
+3 Dinge pflanzen
+Den Mittag holen
+Mit dem Alien reden
+Ein Feuerwerk starten
+Ein UFO fangen
+Nacht
+Tag
+Garten verteidigen
+Pflanzen
+Feuerwerk
+Hallo sagen
+Wetter: klar
+Wetter: Regen
+Wetter: Schnee
+Garten leeren
+{}: geschafft
+Alle Ziele geschafft. Genieß den Regenbogen!
+
+Punkte
+Rekord
+Welle
+Leben
+Münzen
+Blaster
+Frost
+Rakete
+Tesla
+Schnelle Schüsse auf ein Ziel
+Bremst alles in der Nähe
+Langsam, trifft aber eine ganze Gruppe
+Blitze springen zwischen Gegnern
+Stärkerer Alien: {}
+Vögel rufen
+Vögel bereit in {}
+Nächste Welle
+Tempo ×2
+Pause
+Weiter
+Verlassen
+Tippe auf ein Feld am Boden, um ein Geschütz zu bauen
+Zu wenig Münzen. Das kostet {}.
+Verbessern für {}
+Verkaufen für {}
+Höchste Stufe
+Welle {} geschafft
+Boss im Anmarsch: {}
+{} ist besiegt! +{} Münzen
+Der Garten ist gefallen
+Du hast {} Punkte und Welle {} erreicht.
+Neuer Rekord!
+Noch mal
+Zurück zum Garten
+Megabug
+Sturm-UFO
+Die Deadline
+
+Hallo, Mensch!
+Zieh an der Sonne. Trau dich.
+Tipp auf den Boden. Da wächst was.
+Auf dieser Seite sind drei Sterne versteckt.
+Drück / für das geheime Menü.
+Ich spiele auch in Bug Invaders mit.
+Die Postkarte schreibt sich nicht von selbst.
+Miau. Das heißt: Stellt Nitin ein.
+Ich schlafe auf dem Build-Server.
+Piep. Gieße Pflanzen.
+Null Fehler gefunden. Piep.
+Keine Zeit! Heute ist Release!
+Hopp, hopp, ausgeliefert.
+Mein großer Bruder kämpft gegen Bugs!
+Drück Verteidigen. Wir brauchen Hilfe.
+Langsame Seite? Nicht mit mir.
+Ich bin wegen des Salats hier.
+Vorsicht, scharfer Code.
+Ich beiße nur Bugs.
+
+Sternenjäger
+Finde die drei versteckten Sterne
+Gärtner
+Schaffe alle Ziele im Pixelgarten
+Verteidiger
+Besiege einen Boss im Garten
+Bug-Zerquetscher
+Hol 300 Punkte in Bug Invaders
+Gutes Gedächtnis
+Schaffe eine Runde Logo-Paare
+Sterngucker
+Öffne ein Projekt aus dem Sternbild
+Neugierig
+Sieh dir fünf verschiedene Projekte an
+Nachteule
+Klick auf die Sonne und wechsle zum Mondlicht
+Gute Ohren
+Schalte den Ton ein
+Formwandler
+Probiere zehn Seitenstile aus
+Edelsteinjäger
+Sammle alle Edelsteine der 3D-Welt
+Raumfahrer
+Flieg bis ans Ende der 3D-Welt
+Wunschmacher
+Klick oben auf den Himmel
+
+Stile
+Farben
+Layout
+Kein Stil passt dazu.
+Palette
+Eigene Farbe wählen
+Hell oder dunkel
+Wie der Stil
+Hell
+Dunkel
+Eigenen Hintergrund wählen
+Projekt-Layout
+Fertige Mischungen
+Kartenform
+Bewegte Grafik
+Halle der Stile
+Jeder Look dieser Seite als Foto. Wähle einen, und die ganze Website ändert sich.
+Halle betreten
+Halle schließen
+Ansicht
+Wand
+Spirale
+Raster
+Diesen Stil anziehen
+Ziehen zum Drehen, Scrollen zum Bewegen
+Halle
+Die Halle konnte nicht geladen werden. Versuch es noch einmal.
+Mischen
+Zurücksetzen
+100 Stile durchsuchen
+
+Keine Treffer
+Wohin?
+Gehe zu
+Aktion
+Projekt
+Bug Invaders spielen
+Überrasch mich mit einem Projekt
+Ton an / aus
+E-Mail-Adresse kopieren
+Lebenslauf herunterladen
+Alle Projekte durchsehen
+In die 3D-Welt
+Stil und Farben ändern
+Menü öffnen
+Menü schließen
+Stil ändern
+Voriges Projekt
+Nächstes Projekt
+Details schließen
+Projekte suchen
+
+Sprache
+Vorlesen
+Sprache und Vorlesen
+Diese Seite vorlesen
+Stopp
+Zurück
+Weiter
+Stimme
+Tempo
+Weitere Sprachen
+Projektdetails sind auf Englisch.
+Den Rest auf diesem Gerät übersetzen
+Von deinem Browser auf diesem Gerät übersetzt
+Öffnet Google Übersetzer in einem neuen Tab
+Dieses Gerät hat keine Stimme für diese Sprache.
+Die Sprache konnte nicht geladen werden. Versuch es noch mal.
+
+Lieferantenrechnungen verwalten und prüfen.
+Ein KI-Arbeitsplatz für Entwickler, ganz offline.
+Ein lokaler Arbeitsplatz für Bewerbungen.
+Lokale KI-Codeprüfung in VS Code.
+Qualitätsprüfungen für Portale mit Anmeldung.
+Eine Browser-Erweiterung zum lokalen Debuggen.
+Ein visuelles Studio, das App-Code exportiert.
+Von hochgeladenen Dokumenten zu bearbeitbaren Designs.
+Fragen zu PDFs und Tabellen stellen.
+Ein lokales Archiv für Web-Recherche.
+Eine Oberfläche für asynchrone KI-Anfragen.
+Klare Antworten zum Solarbetrieb.
+Dokumentabläufe mit E-Mail-Anbindung.
+Genehmigungen, Vorfälle und Sicherheitsprüfungen.
+Qualitätsnachweise und Freigaben auf der Baustelle.
+Baufortschritt, von der Baustelle zum Dashboard.
+Nachhaltigkeitsdaten sammeln und berichten.
+Gerätevermietung, Abrechnung und offene Beträge.
+Leitstand für die Erzeugung von grünem Wasserstoff.
+Überwachung und Wartung von Solaranlagen.
+Budgets und Ausgaben für Energiestandorte.
+Lagerverwaltung für Solarstandorte.
+Eine 3D-Ansicht des Baufortschritts bei Solaranlagen.
+Eine Badminton-Plattform in Echtzeit.
+Anpassbare Abläufe für mehrere Organisationen.
+Projektplanung mit bestätigten KI-Aktionen.
+Buchung und Rechnungen für kleine Betriebe.
+Terminplanung für Serviceteams.
+Lerne etwas und erklär es dann.
+Ein privates Desktop-CRM für Berater.
+Ein Angel- und Segelspiel mit Geschichte.
+Ein Kultivierungs-RPG für offline.
+Ein Text-RPG, das jede Aktion annimmt.
+Eine Text-Lebenssimulation in der Welt von John Wick.

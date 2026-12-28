@@ -1,0 +1,233 @@
+HOW TO ADD A PROJECT TO THIS PORTFOLIO
+======================================
+
+THE SHORT VERSION
+
+  1. Put a picture in          art/logos/
+  2. Add the project to the list in    app.js
+  3. Run                       npm run build
+  4. Run                       npm start      and look at http://127.0.0.1:4200
+  5. Run                       npm test
+  6. Publish the contents of the  dist  folder
+
+Steps 1 and 2 are all a new project needs. The page works out the rest by itself
+(see "What updates by itself" below).
+
+
+--------------------------------------
+STEP 1: THE PICTURE
+--------------------------------------
+
+Pick A or B.
+
+A) Quick: use any picture
+
+   - Save it as a PNG in art/logos, for example  art/logos/weather.png
+   - Use a wide 16:9 shape. 192 x 108 pixels matches the others; 384 x 216 also works.
+   - Name it with small letters and numbers only. No spaces.
+   - Keep it under about 50 KB, because it is also packed into the 3D world.
+
+   This picture looks the same in all 100 styles. The build prints a note to remind you.
+
+B) Best: draw it, so all 100 styles redraw it in their own colours
+
+   This needs Python with Pillow (pip install pillow).
+
+   - Open  tools/logos.py  and add a block above the line  if __name__ == "__main__":
+
+        @logo("weather", "blue", "grid")
+        def _(g):
+            g.o(84, 44, 20, YELLOW)            # circle: centre x, centre y, radius, colour
+            g.o(96, 62, 16, WHITE)
+            g.o(116, 60, 20, WHITE)
+            g.r(94, 62, 26, 18, WHITE)         # box: left, top, width, height, colour
+            g.l(CYAN, 3, (92, 86), (86, 96))   # line: colour, thickness, points
+            g.l(CYAN, 3, (112, 86), (106, 96))
+
+   - The drawing area is 192 wide and 108 high. Keep the drawing near the middle (96, 54).
+   - "blue" is the sky. Choose violet, teal, sunset, green, gold, blue or crimson.
+   - "grid" is the ground. Choose city, grid, clouds or hills.
+   - The colour names (YELLOW, CYAN and so on) are at the top of the file.
+   - Then run both of these, in this order:
+
+        python tools/logos.py
+        python tools/icons.py
+
+   The first one makes art/logos/weather.png. The second one gives the shapes to every style.
+
+
+--------------------------------------
+STEP 2: THE TEXT
+--------------------------------------
+
+Open  app.js . The list called  projects  is at the very top. Copy this block into the
+list, between two other projects or before the closing  ];
+
+  {
+    name: "Weather Board",
+    category: "Apps",
+    summary: "A calm forecast for the week ahead.",
+    stack: "React · TypeScript",
+    type: "Personal",
+    detail:
+      "Two or three sentences. What it is, who it is for, and what you built yourself.",
+    features: [
+      "Something a person can do with it",
+      "Another thing",
+      "Another thing",
+      "Another thing",
+      "Another thing",
+      "Another thing",
+    ],
+    image: "art/logos/weather.png",
+  },
+
+What each line is for:
+
+  name       Shown on the card. Under about 28 letters. Every project needs a different name.
+             It also makes the link: "Weather Board" becomes  #project/weather-board
+             Renaming a project later breaks links people have already saved.
+  category   Enterprise, AI & tools, Apps or Games. Copy the spelling exactly.
+  summary    One short line, under about 50 letters.
+  stack      The tools. Two to four is best. Put  " · "  between them (space, dot, space).
+             Copy the dot from another project.
+  type       For example Personal, Professional, Prototype or In development.
+  detail     The text in the window. 170 to 340 letters fits well.
+  features   Four to six short lines.
+  image      The picture from step 1.
+
+Keep in mind:
+
+  - THE FIRST THREE projects are the ones shown before "View all projects" is pressed.
+    Put your best work there. Moving a block up or down changes the order everywhere.
+  - Spell a tool the same way each time. "Node" and "Node.js" count as two tools.
+  - A tool used by three or more projects gets its own star in the constellation.
+  - Every line ends with a comma, and every text sits between "double quotes".
+    To write a double quote inside a text, put a backslash before it:  \"
+  - Don't write < or & in a name, summary, detail or stack. Write "and" instead.
+    (The category "AI & tools" is fine as it is.)
+  - Only add work you may show. Leave out client names, private links, passwords
+    and screenshots with real data.
+
+
+--------------------------------------
+STEP 3: BUILD AND LOOK
+--------------------------------------
+
+  npm run build
+  npm start
+
+The build checks the list and stops with a message if something is missing, such as:
+
+  app.js, project "Weather Board": there is no picture at art/logos/wether.png
+
+Then open http://127.0.0.1:4200 and look at:
+
+  [ ] the card, after pressing "View all projects"
+  [ ] the window that opens when you click it, and its picture
+  [ ] the search box: type the project's name
+  [ ] the constellation under "About me"
+  [ ] the 3D world (the 2D/3D switch at the top)
+  [ ] two or three other styles, in light and dark
+  [ ] a phone-sized window
+
+
+--------------------------------------
+STEP 4: TEST AND PUBLISH
+--------------------------------------
+
+  npm test
+
+This takes a while. For a quick check, run only some parts:
+
+  python tools/check.py 1440 390 features cards pictures1 pictures2 pictures3
+
+The tests need Python with Pillow and Playwright:
+
+  pip install pillow playwright
+  playwright install chromium
+
+To publish, upload the contents of the  dist  folder. Upload what is inside it, not the
+folder itself.
+
+
+--------------------------------------
+ONLY WHEN IT APPLIES
+--------------------------------------
+
+You used a new category (not one of the four)
+    Add it with a colour at the end of the list  hues  in  play.js , or the build stops.
+    Example:   Mobile: "#7db8ff",
+    That colour is for Pixel Art. The other styles choose their own.
+
+You want the summary, category or type translated
+    Until you do this it stays in English, which is fine.
+    1. Add the English text to  lang/en.txt , word for word as in app.js.
+       The project summaries are the last block of the file.
+    2. Add the translation to the same line number in the other ten files in  lang .
+       If one file misses the line, the build stops and names the file.
+    3. Run  npm run build
+
+You want a tool in the "Toolkit" list under About me
+    Edit the paragraph  id="toolkit"  in  index.html . Tools used by a project become
+    buttons by themselves.
+
+You changed one of the FIRST THREE projects
+    The photographs in the Hall of Styles are taken from the top of the page. Take them
+    again only if they show something that changed. With  npm start  running:
+        python tools/previews.py
+
+It belongs on your resume or under Experience
+    Experience is in  index.html . The resume is a PDF: replace  public/NitinResume.pdf
+
+
+--------------------------------------
+WHAT UPDATES BY ITSELF
+--------------------------------------
+
+  - the number of projects, and the numbers on the filter buttons
+  - search, filters and the command menu
+  - the project's own link, and the arrows between projects
+  - the constellation, in 2D and in 3D
+  - the row of pictures in the 3D world
+  - the charts in the dashboard styles
+  - the artwork in all 100 styles (if you drew it, step 1 B)
+  - the Logo Match game
+  - the card layouts and card shapes
+
+
+--------------------------------------
+CHANGING OR REMOVING A PROJECT
+--------------------------------------
+
+Change:  edit its block in  app.js  and build again.
+Remove:  delete its block, from  {  to  },  and build again. Its picture can stay.
+New picture, same name:  replace the PNG and build again. If the project has a drawing
+in  tools/logos.py , change the drawing instead, or the old one stays in the other styles.
+
+
+--------------------------------------
+DON'T EDIT THESE
+--------------------------------------
+
+They are made by the tools and get overwritten:
+
+  dist/   icons.js   styles.js   themes.css   scene.min.js   world.min.js   lang/*.js
+
+
+--------------------------------------
+IF SOMETHING IS WRONG
+--------------------------------------
+
+The page is empty, or no cards show
+    There is a slip in app.js, usually a missing comma or quote just above or inside
+    your new block. Press F12 in the browser and open Console to see the line.
+
+The change doesn't show
+    Run  npm run build  again, then reload with Ctrl+F5.
+
+The picture looks the same in every style
+    It has no drawing. Do step 1 B.
+
+The build says "there is no picture at"
+    The name in  image  and the name of the file differ. Capital letters count.

@@ -9,7 +9,7 @@
       name="description"
       content="Frontend developer in Bengaluru building enterprise applications, AI tools and local-first software with Angular, React and TypeScript."
     />
-    <link rel="icon" href="alien.svg" />
+    <link rel="icon" type="image/svg+xml" href="alien.svg" />
     <link rel="preload" href="dusk.png" as="image" />
     <link
       rel="preload"
@@ -26,16 +26,53 @@
       crossorigin
     />
     <link rel="stylesheet" href="style.css" />
+    <script>
+      // Apply a saved or shared style before the first paint.
+      try {
+        const query = new URLSearchParams(location.search);
+        const { style, mode, bg } = query.has("style")
+          ? Object.fromEntries(query)
+          : (JSON.parse(localStorage.getItem("look")) ?? {});
+        const { dataset } = document.documentElement;
+        if (!bg && (mode === "light" || mode === "dark")) dataset.mode = mode;
+        const styled = style !== "pixel" && /^[a-z0-9-]+$/.test(style ?? "");
+        if (styled) dataset.style = style;
+        if (styled || dataset.mode === "light") {
+          const link = document.createElement("link");
+          Object.assign(link, {
+            id: "theme-sheet",
+            rel: "stylesheet",
+            href: "themes.css",
+          });
+          link.setAttribute("blocking", "render");
+          document.head.append(link);
+        }
+      } catch {}
+    </script>
     <script defer src="app.js"></script>
     <script defer src="motion.js"></script>
+    <script defer src="scenes.js"></script>
     <script defer src="explore.js"></script>
     <script defer src="dawn.js"></script>
+    <script defer src="friends.js"></script>
     <script defer src="play.js"></script>
+    <script defer src="styles.js"></script>
+    <script defer src="art.js"></script>
+    <script defer src="themes.js"></script>
+    <script defer src="daylight.js"></script>
+    <script defer src="parallax.js"></script>
+    <script defer src="language.js"></script>
+    <script defer src="speech.js"></script>
   </head>
   <body>
     <script>
-      // The still sunset paints first. The WebGL version loads once the page is idle.
-      addEventListener("load", () => {
+      // The still sunset paints first. The WebGL version loads once the page is idle,
+      // and only for the pixel style, which is the one that shows it.
+      let sceneAsked = false;
+      function loadScene() {
+        if (sceneAsked || document.documentElement.dataset.style) return;
+        if (document.readyState !== "complete") return;
+        sceneAsked = true;
         const idle =
           window.requestIdleCallback || ((run) => setTimeout(run, 200));
         idle(() => {
@@ -43,7 +80,8 @@
           script.src = "scene.min.js";
           document.body.append(script);
         });
-      });
+      }
+      addEventListener("load", () => setTimeout(loadScene));
     </script>
     <svg hidden xmlns="http://www.w3.org/2000/svg">
       <symbol id="down" viewBox="0 0 24 24">
@@ -54,6 +92,19 @@
       </symbol>
       <symbol id="arrow" viewBox="0 0 24 24">
         <path d="M5 19 19 5M6 5h13v13" />
+      </symbol>
+      <symbol id="globe" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M3 12h18M12 3c-6 6-6 12 0 18M12 3c6 6 6 12 0 18" />
+      </symbol>
+      <symbol id="palette" viewBox="0 0 24 24">
+        <path
+          d="M12 3a9 9 0 1 0 0 18c2 0 2-1.5 1.300-2.600-.8-1.400.1-2.900 1.700-2.900h2.500A3.500 3.500 0 0 0 21 12c0-5-4-9-9-9z"
+        />
+        <path
+          d="M7.500 11.500h.01M10 7.500h.01M15 7.800h.01"
+          stroke-width="3"
+        />
       </symbol>
       <symbol id="mail" viewBox="0 0 24 24">
         <rect x="2" y="4" width="20" height="16" rx="3" />
@@ -78,9 +129,39 @@
             <a href="#home" aria-current="page">Home</a><a href="#work">Work</a
             ><a href="#experience">Experience</a><a href="#about">About</a>
           </nav>
-          <a class="btn resume" href="NitinResume.pdf" download
-            >Resume <svg><use href="#download" /></svg
-          ></a>
+          <div class="tools">
+            <button
+              class="btn resume"
+              id="open-tongue"
+              aria-expanded="false"
+              aria-controls="tongue"
+              aria-label="Language and read aloud"
+            >
+              <svg><use href="#globe" /></svg
+              ><span translate="no" aria-hidden="true">EN</span>
+            </button>
+            <button class="btn resume step" aria-label="Previous style">
+              ←
+            </button>
+            <button
+              class="btn resume"
+              id="open-themes"
+              aria-expanded="false"
+              aria-controls="themes"
+              aria-label="Change style"
+            >
+              <svg><use href="#palette" /></svg><span>Style</span>
+            </button>
+            <button class="btn resume step" aria-label="Next style">→</button>
+            <a
+              class="btn resume"
+              id="resume"
+              href="NitinResume.pdf"
+              download
+              aria-label="Resume"
+              ><span>Resume</span> <svg><use href="#download" /></svg
+            ></a>
+          </div>
         </header>
         <div class="scene">
           <button
@@ -90,6 +171,10 @@
             aria-pressed="false"
             data-hint="Switch to night"
           ></button>
+        </div>
+        <div id="poster">
+          <button class="orb" id="orb" aria-label="Dark mode"></button>
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b></b>
         </div>
         <div class="intro wrap">
           <div class="hello"><span aria-hidden="true">👋</span> Hey, I'm</div>
@@ -114,6 +199,15 @@
           <div class="location">
             <i></i>Bengaluru, India <span>/</span> <time></time>
           </div>
+          <button
+            id="to-3d"
+            class="flip"
+            role="switch"
+            aria-checked="false"
+            aria-label="3D world"
+          >
+            <span>2D</span><span>3D</span>
+          </button>
           <button id="audio" aria-pressed="false">
             <svg><use href="#sound" /></svg><span>Sound off</span>
           </button>
@@ -218,6 +312,17 @@
           </div>
         </div>
       </section>
+      <section id="hall" aria-labelledby="hall-title">
+        <div class="wall" aria-hidden="true"></div>
+        <div class="sign">
+          <h2 id="hall-title">Hall of Styles</h2>
+          <p>
+            Every look this page can wear, photographed. Pick one and the whole
+            site changes.
+          </p>
+          <button class="btn primary">Enter the hall</button>
+        </div>
+      </section>
       <section class="wrap block" id="built">
         <h2>How I built this</h2>
         <p class="lead">
@@ -249,13 +354,15 @@ if (scroll * .45 - cell.y * 6. / 350.
               A still sunset shows first, and the animated one replaces it once
               the page is ready. It draws in a background thread, so it can't
               hold up scrolling. Swapping Three.js for a small hand-written
-              renderer removed most of the download.
+              renderer removed most of the download. The 3D world does use
+              Three.js, and only downloads when you switch it on.
             </p>
             <table>
               <caption>
                 Lighthouse 13.9 mobile test on a local copy, December 2026.
-                Median of five runs each. Scores ranged from 79 to 96 before and
-                95 to 100 after.
+                Medians of 9 runs before and 19 after. Scores ranged from 71 to
+                88 before. After, 14 runs scored 99 or 100 and five scored 73 to
+                84.
               </caption>
               <thead>
                 <tr>
@@ -267,13 +374,13 @@ if (scroll * .45 - cell.y * 6. / 350.
               <tbody>
                 <tr>
                   <th scope="row">Performance score</th>
-                  <td>88</td>
+                  <td>77</td>
                   <td>100</td>
                 </tr>
                 <tr>
                   <th scope="row">Page blocked</th>
-                  <td>471 ms</td>
-                  <td>56 ms</td>
+                  <td>1,118 ms</td>
+                  <td>37 ms</td>
                 </tr>
                 <tr>
                   <th scope="row">Hero script</th>
@@ -283,7 +390,7 @@ if (scroll * .45 - cell.y * 6. / 350.
                 <tr>
                   <th scope="row">Whole page, compressed</th>
                   <td>405 KB</td>
-                  <td>275 KB</td>
+                  <td>339 KB</td>
                 </tr>
               </tbody>
             </table>
@@ -306,18 +413,33 @@ if (scroll * .45 - cell.y * 6. / 350.
             <ul class="shortcuts">
               <li><kbd>/</kbd> Open the menu</li>
               <li><kbd>←</kbd> <kbd>→</kbd> Move between open projects</li>
+              <li><kbd>D</kbd> Switch between day and night</li>
+              <li><kbd>[</kbd> <kbd>]</kbd> Try the next style</li>
+              <li><kbd>R</kbd> Read the page aloud</li>
               <li><kbd>Esc</kbd> Close any window</li>
             </ul>
           </div>
-          <div class="wide">
+          <div>
+            <h3>100 styles, one page</h3>
+            <p>
+              Every style is the same HTML with different variables, plus a
+              short recipe that the garden, the constellation, the project icons
+              and the 3D world are all drawn from. When you pick your own
+              colours, a script adjusts the text until it has at least 4.5:1
+              contrast. Each style was designed once, for day or for night. The
+              build works out the other half, and the sun in the artwork
+              switches between them.
+            </p>
+          </div>
+          <div>
             <h3>Automated tests</h3>
             <p>
               A Playwright script opens the page at five widths: 1440, 1024,
               768, 390 and 320 pixels. At each one it checks that nothing
               overflows sideways, tries every filter and opens all
               <span id="total"></span> projects. Separate checks cover the menu,
-              search, project links, both games, the garden and what happens
-              when WebGL is missing.
+              search, project links, the games, the garden, languages, all 100
+              styles, their 3D worlds and what happens when WebGL is missing.
             </p>
           </div>
         </div>
@@ -402,6 +524,7 @@ if (scroll * .45 - cell.y * 6. / 350.
               />
               Day</label
             >
+            <button id="defend">Defend the garden</button>
             <button id="seed">Plant</button>
             <button id="fire">Firework</button>
             <button id="chat">Say hi</button>
@@ -473,6 +596,38 @@ if (scroll * .45 - cell.y * 6. / 350.
       </div>
       <div class="keys">Move with ← → or drag. Firing is automatic.</div>
     </dialog>
+    <dialog id="deep" aria-label="3D world">
+      <div
+        class="stage"
+        tabindex="0"
+        autofocus
+        aria-label="3D world. Scroll or use the arrow keys to travel, and drag to look around."
+      >
+        <canvas aria-hidden="true"></canvas>
+        <div class="tags" hidden></div>
+        <div class="captions"></div>
+        <div class="world-bar">
+          <button class="world-back" aria-label="Previous world">←</button>
+          <b class="world-name" aria-live="polite"></b>
+          <button class="world-next" aria-label="Next world">→</button>
+          <button class="orb" aria-label="Dark mode"></button>
+          <span class="purse" role="status"></span>
+          <button class="tour" aria-pressed="false">Auto-fly</button>
+        </div>
+        <div class="tip" hidden></div>
+        <div class="dots" role="group" aria-label="Places"></div>
+        <button
+          id="to-2d"
+          class="flip"
+          role="switch"
+          aria-checked="true"
+          aria-label="3D world"
+        >
+          <span>2D</span><span>3D</span>
+        </button>
+      </div>
+      <div class="distance"></div>
+    </dialog>
     <dialog id="match" aria-label="Logo Match">
       <div class="bar">
         <span>Moves <output>0</output></span>
@@ -493,5 +648,122 @@ if (scroll * .45 - cell.y * 6. / 350.
       <div class="meter"><div class="fill"></div></div>
       <ul></ul>
     </dialog>
+    <aside id="tongue" aria-label="Language and read aloud" popover></aside>
+    <dialog id="gallery" aria-labelledby="gallery-title">
+      <div class="top">
+        <div class="name">
+          <h2 id="gallery-title">Hall of Styles</h2>
+          <p>Drag to spin it, scroll to move it</p>
+        </div>
+        <div class="views" role="group" aria-label="View">
+          <button value="wall" aria-pressed="true">Wall</button>
+          <button value="ring" aria-pressed="false">Spiral</button>
+          <button value="grid" aria-pressed="false">Grid</button>
+        </div>
+        <button class="close" aria-label="Close the hall">×</button>
+      </div>
+      <div class="show"></div>
+      <div class="label">
+        <button class="turn" aria-label="Previous style">←</button>
+        <p aria-live="polite"><i></i><b translate="no"></b><small></small></p>
+        <button class="turn" aria-label="Next style">→</button>
+        <button class="btn primary wear">Wear this style</button>
+      </div>
+    </dialog>
+    <aside id="themes" aria-label="Page style">
+      <div class="bar now">
+        <button id="style-back" aria-label="Previous style">←</button>
+        <b aria-live="polite">Pixel Art</b>
+        <button id="style-next" aria-label="Next style">→</button>
+        <button class="close" aria-label="Close style panel">×</button>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Style options">
+        <button
+          role="tab"
+          id="tab-style"
+          aria-controls="pane-style"
+          aria-selected="true"
+        >
+          Styles
+        </button>
+        <button
+          role="tab"
+          id="tab-color"
+          aria-controls="pane-color"
+          aria-selected="false"
+          tabindex="-1"
+        >
+          Colours
+        </button>
+        <button
+          role="tab"
+          id="tab-layout"
+          aria-controls="pane-layout"
+          aria-selected="false"
+          tabindex="-1"
+        >
+          Layout
+        </button>
+      </div>
+      <div
+        class="pane"
+        id="pane-style"
+        role="tabpanel"
+        aria-labelledby="tab-style"
+      >
+        <input
+          type="search"
+          placeholder="Search 100 styles"
+          aria-label="Search styles"
+        />
+        <button class="btn to-hall">Enter the hall</button>
+        <div class="groups" role="group" aria-label="Filter styles"></div>
+        <div class="thumbs"></div>
+        <p class="nothing" hidden>No style matches that.</p>
+      </div>
+      <div
+        class="pane"
+        id="pane-color"
+        role="tabpanel"
+        aria-labelledby="tab-color"
+        hidden
+      >
+        <h3>Palette</h3>
+        <div class="swatches"></div>
+        <label class="own"
+          ><input type="color" id="own-accent" /> Pick your own colour</label
+        >
+        <h3>Light or dark</h3>
+        <div class="ground">
+          <button>Style's own</button>
+          <button data-mode="light">Light</button>
+          <button data-mode="dark">Dark</button>
+        </div>
+        <label class="own"
+          ><input type="color" id="own-bg" /> Pick your own background</label
+        >
+      </div>
+      <div
+        class="pane"
+        id="pane-layout"
+        role="tabpanel"
+        aria-labelledby="tab-layout"
+        hidden
+      >
+        <h3>Project layout</h3>
+        <div class="shapes"></div>
+        <h3>Card shape</h3>
+        <div class="cuts"></div>
+        <h3>Ready-made mixes</h3>
+        <div class="mixes"></div>
+        <h3>Moving artwork</h3>
+        <div class="effects"></div>
+      </div>
+      <div class="foot">
+        <button id="style-mix">Shuffle</button>
+        <button id="style-share">Copy link</button>
+        <button id="style-reset">Reset</button>
+      </div>
+    </aside>
   </body>
 </html>

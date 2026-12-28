@@ -1,0 +1,374 @@
+/* Shared by every style in styles.mjs. */
+[data-style] {
+  --on-accent: #100f20;
+  --ink-accent: var(--accent);
+  --ink-accent2: var(--accent2);
+  --ink-accent3: var(--accent3);
+  --weight: 700;
+  --h1: 1;
+  --h2: 1;
+  --track: -0.05em;
+  --mark: "";
+  --mark-on: none;
+  --bw: 1px;
+  --stars: 0;
+  --shadow-btn: none;
+  --shadow-card: none;
+  --shadow-box: none;
+  --shadow-key: none;
+  --shadow-pop: 0 20px 60px #0005;
+}
+:root[data-style] body:before {
+  content: "";
+  position: fixed;
+  z-index: -2;
+  inset: 0;
+  background: var(--page);
+}
+:root[data-style] .scene {
+  background: none;
+  mask-image: none;
+}
+:root[data-style] :is(.scene canvas, #sun) {
+  display: none;
+}
+:root[data-style] :is(.role, .primary, .btn) {
+  text-shadow: none;
+}
+#poster {
+  position: absolute;
+  right: 7.5%;
+  top: 116px;
+  width: min(41%, 480px);
+  aspect-ratio: 1;
+  isolation: isolate;
+  pointer-events: none;
+}
+:root[data-style] #poster {
+  display: block;
+}
+#poster :is(i, b) {
+  display: none;
+  position: absolute;
+  translate: calc(var(--px, 0) * var(--deep, 14px))
+    calc((var(--py, 0) + var(--sy, 0)) * var(--deep, 14px));
+}
+#poster i:nth-of-type(3n) {
+  --deep: 34px;
+}
+#poster i:nth-of-type(3n + 1) {
+  --deep: -18px;
+}
+/* Moving artwork (live.js) takes the place of the drawn shapes, but not of the sun. */
+#live {
+  position: absolute;
+  z-index: 8;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: min(var(--round), 28px);
+}
+:root[data-live] #poster :is(i, b) {
+  display: none !important;
+}
+:root[data-live] #poster .orb {
+  z-index: 12;
+}
+/* Artwork borrowed from another style gets the sun in its corner. */
+:root[data-borrowed] #poster .orb {
+  left: 77%;
+  top: 2%;
+  width: 18%;
+}
+#poster b {
+  z-index: 20;
+  white-space: pre;
+}
+:root[data-style] #dawn > canvas {
+  width: min(85%, 1280px);
+  margin: 0 auto 48px;
+  border-radius: var(--r-card);
+}
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes sway {
+  to {
+    border-radius: 42% 58% 60% 40%/60% 42% 58% 40%;
+  }
+}
+@keyframes patrol {
+  from {
+    margin-left: -18%;
+  }
+  to {
+    margin-left: 18%;
+  }
+}
+@media (max-width: 900px) {
+  #poster {
+    top: 150px;
+    right: 5.5%;
+    width: 38%;
+  }
+}
+@media (max-width: 760px) {
+  #poster {
+    top: auto;
+    bottom: 62px;
+    right: 50%;
+    width: 224px;
+    margin-right: -112px;
+  }
+  :root[data-style] #dawn > canvas {
+    width: 89%;
+  }
+}
+
+/* Project layouts */
+:root[data-layout="bento"] .art {
+  flex: 1 1 auto;
+  aspect-ratio: auto;
+  min-height: 130px;
+}
+:root[data-layout="bento"] .info {
+  flex: none;
+}
+:root[data-layout="compact"] :is(.more, .info small),
+:root[data-layout="index"] :is(.more, .art) {
+  display: none;
+}
+:root[data-layout="compact"] .info {
+  padding: 14px;
+}
+:root[data-layout="compact"] .info b {
+  font-size: 16px;
+}
+:root[data-layout="compact"] .info span {
+  margin-top: 5px;
+  font-size: 13px;
+}
+:root[data-layout="index"] #projects {
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+:root[data-layout="index"] .card {
+  border-width: 0 0 var(--bw);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  clip-path: none;
+  rotate: none;
+}
+:root[data-layout="index"] .card:hover {
+  transform: none;
+  background: var(--accent);
+}
+:root[data-layout="index"] .card:hover * {
+  color: var(--on-accent) !important;
+}
+:root[data-layout="index"] .info {
+  padding: 20px 14px;
+  background: none;
+}
+@media (min-width: 901px) {
+  :root[data-layout="bento"] #projects {
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-flow: dense;
+  }
+  :root[data-layout="bento"] .card:nth-child(4n + 1) {
+    grid-area: span 2 / span 2;
+  }
+  :root[data-layout="bento"] .card:nth-child(4n + 2),
+  :root[data-layout="bento"] .card:nth-child(3):last-child {
+    grid-column: span 2;
+  }
+  :root[data-layout="bento"] .card:nth-child(4n + 2):last-child {
+    grid-row: span 2;
+  }
+  :root[data-layout="bento"] .card:not(:nth-child(4n + 1)) .more {
+    display: none;
+  }
+  :root[data-layout="compact"] #projects {
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 16px;
+  }
+  :root[data-layout="compact"] #projects:not(:has(.card:nth-child(4))) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  :root[data-layout="magazine"] #projects {
+    grid-template-columns: 1fr;
+    gap: 64px;
+  }
+  :root[data-layout="magazine"] .card {
+    flex-direction: row;
+    align-items: center;
+    gap: 5%;
+  }
+  :root[data-layout="magazine"] .card:nth-child(even) {
+    flex-direction: row-reverse;
+  }
+  :root[data-layout="magazine"] .art {
+    flex: 0 0 54%;
+    width: 54%;
+  }
+  :root[data-layout="magazine"] .info b {
+    font-size: calc(46px * var(--h2));
+    margin-bottom: 14px;
+  }
+  :root[data-layout="magazine"] .more {
+    font-size: 16px;
+  }
+  :root[data-layout="index"] .info {
+    display: grid;
+    grid-template-columns: 1.1fr 1.4fr 1fr;
+    gap: 24px;
+    align-items: baseline;
+  }
+  :root[data-layout="index"] .info :is(span, small) {
+    margin: 0;
+  }
+}
+
+:root[data-style] :is(.art, dialog, #menu, .tile) img[src^="data:"] {
+  image-rendering: auto;
+}
+
+/* The rail paints its own background, so its alien needs the colour again. */
+:root[data-style] #rail img {
+  background: var(--ink-accent);
+}
+
+/* The alien wears the style's colour instead of its own purple. */
+:root[data-style] img[src="alien.svg"] {
+  object-position: -999px 0;
+  background: var(--ink-accent);
+  mask: ALIEN center / contain no-repeat;
+}
+:root[data-style] .art img {
+  object-fit: cover;
+}
+:root[data-style] #time {
+  background: linear-gradient(90deg, var(--text), var(--accent), var(--accent2))
+    center / 100% 8px no-repeat;
+}
+:root[data-style] #time::-webkit-slider-thumb {
+  background: var(--bg);
+  border-color: var(--ink-accent);
+  border-radius: var(--r-btn);
+}
+:root[data-style] #time::-moz-range-thumb {
+  background: var(--bg);
+  border-color: var(--ink-accent);
+  border-radius: var(--r-btn);
+}
+
+/* Small controls take the style's corners too. */
+:root[data-style] :is(.deal, dialog > button, .close, #clear, .tile) {
+  border-radius: var(--r-btn);
+}
+:root[data-style] .tile {
+  border-radius: calc(min(var(--round), 14px));
+  background: var(--hover);
+}
+:root[data-style] .tile:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--ink-accent);
+  mask: ALIEN center / 34% no-repeat;
+}
+:root[data-style] :is(input[type="search"], #menu input) {
+  padding-inline: 16px;
+}
+
+/* More project layouts */
+:root[data-layout="shelf"] #projects {
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: min(84%, 340px);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-color: var(--accent) transparent;
+  padding: 16px 16px 28px;
+  margin-inline: -16px;
+}
+:root[data-layout="shelf"] .card {
+  scroll-snap-align: center;
+}
+@media (min-width: 901px) {
+  :root:is([data-layout="rows"], [data-layout="magazine"], [data-layout="spotlight"]) {
+    --art: 54%;
+  }
+  :root[data-layout="rows"] {
+    --art: 48%;
+  }
+  /* An odd one out takes the whole row. */
+  :root[data-layout="rows"] .card:last-child:nth-child(odd) {
+    grid-column: 1/-1;
+    --art: 40%;
+  }
+  :root[data-layout="shelf"] #projects {
+    grid-auto-columns: 40%;
+  }
+  :root[data-layout="rows"] #projects {
+    grid-template-columns: 1fr 1fr;
+    gap: 34px 40px;
+  }
+  :root[data-layout="rows"] .card,
+  :root[data-layout="spotlight"] .card:first-child:not(:only-child) {
+    flex-direction: row;
+    align-items: center;
+    gap: 5%;
+  }
+  :root[data-layout="rows"] .art,
+  :root[data-layout="spotlight"] .card:first-child:not(:only-child) .art {
+    flex: 0 0 var(--art);
+    width: var(--art);
+  }
+  :root[data-layout="rows"] .info {
+    min-width: 0;
+    padding: 18px 18px 18px 0;
+  }
+  :root[data-layout="rows"] .info b {
+    font-size: 20px;
+  }
+  :root[data-layout="spotlight"] .card:first-child:not(:only-child) {
+    grid-column: 1/-1;
+  }
+  :root[data-layout="spotlight"] .card:first-child:not(:only-child) .info b {
+    font-size: calc(40px * var(--h2));
+  }
+  :root[data-layout="spotlight"] #projects:has(> .card:nth-child(3):last-child) {
+    grid-template-columns: 1fr 1fr;
+  }
+  :root[data-layout="stagger"] #projects {
+    align-items: start;
+    padding-bottom: 72px;
+  }
+  :root[data-layout="stagger"] .card {
+    position: relative;
+  }
+  :root[data-layout="stagger"] .card:nth-child(3n + 2) {
+    top: 64px;
+  }
+  :root[data-layout="stagger"] .card:nth-child(3n) {
+    top: 28px;
+  }
+  :root[data-layout="timeline"] #projects {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px 96px;
+    padding-bottom: 72px;
+    background: repeating-linear-gradient(var(--edge) 0 8px, transparent 8px 16px)
+      center/2px 100% no-repeat;
+  }
+  :root[data-layout="timeline"] .card {
+    position: relative;
+  }
+  :root[data-layout="timeline"] .card:nth-child(even) {
+    top: 64px;
+  }
+}

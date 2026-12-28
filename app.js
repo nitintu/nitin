@@ -611,6 +611,8 @@ const projects = [
   },
 ];
 
+// The picture for a project. art.js swaps in a version drawn for the current style.
+let artFor = (project) => project.image;
 const grid = document.querySelector("#projects");
 const dialog = document.querySelector("dialog");
 
@@ -620,8 +622,10 @@ function showProject(project) {
   dialog.querySelector("p").textContent = project.detail;
   dialog.querySelector("strong").textContent = project.stack;
   const image = dialog.querySelector("img");
-  image.src = project.image;
-  image.alt = `${project.name} pixel-art logo`;
+  image.src = artFor(project);
+  image.dataset.art = projects.indexOf(project);
+  image.alt = `${project.name} logo`;
+  awaitImage(image);
   dialog.querySelector("ul").replaceChildren(
     ...project.features.map((feature) => {
       const item = document.createElement("li");
@@ -638,6 +642,27 @@ dialog.addEventListener("click", (event) => {
   if (event.target === dialog && !dialog.matches(":hover")) dialog.close();
 });
 
+// Until a picture has arrived its place shimmers, with a small loader in the middle.
+function awaitImage(image) {
+  if (image.complete && image.naturalWidth) return;
+  const place = image.closest(".art, .look, .shot, .frame");
+  image.classList.add("waiting");
+  if (place && !place.querySelector(":scope > .loader")) {
+    const loader = document.createElement("span");
+    loader.className = "loader";
+    loader.setAttribute("aria-hidden", "true");
+    loader.innerHTML = "<i></i><i></i><i></i>";
+    place.append(loader);
+  }
+  const done = () => {
+    image.removeEventListener("load", done);
+    image.removeEventListener("error", done);
+    image.classList.remove("waiting");
+    place?.querySelector(":scope > .loader")?.remove();
+  };
+  image.addEventListener("load", done);
+  image.addEventListener("error", done);
+}
 let shown = projects;
 function renderProjects(list) {
   shown = list;
@@ -646,11 +671,12 @@ function renderProjects(list) {
       const card = document.createElement("button");
       card.className = "card";
       card.setAttribute("aria-haspopup", "dialog");
-      card.innerHTML = `<span class="art"><img src="${project.image}" alt=""></span>
+      card.innerHTML = `<span class="art"><img src="${artFor(project)}" data-art="${projects.indexOf(project)}" alt="" loading="lazy" decoding="async"></span>
       <span class="info"><b>${project.name}<svg><use href="#arrow"/></svg></b>
       <span class="summary">${project.summary}</span>
       <span class="more">${project.detail}</span><small>${project.stack}</small></span>`;
       card.onclick = () => showProject(project);
+      awaitImage(card.querySelector("img"));
       return card;
     }),
   );

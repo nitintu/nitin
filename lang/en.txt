@@ -1,0 +1,316 @@
+Skip to work
+Home
+Work
+Experience
+About
+Built
+Contact
+Style
+Resume
+Hey, I'm
+Frontend Developer
+I build interfaces for complex work, from reviewing invoices to running AI tools offline.
+View work
+Get in touch
+Bengaluru, India
+Sound off
+Sound on
+
+Selected work
+View all projects
+Show less
+All
+Enterprise
+AI & tools
+Apps
+Games
+{} projects
+{} project
+Search by name, feature or tool
+Nothing out here. Try another word.
+Clear search
+Key features
+Copy link
+Professional
+Personal
+In development
+Prototype
+
+Sep 2025 – Present
+Aug 2023 – Sep 2025
+May – Aug 2023
+Angular Developer
+Junior Software Developer
+WordPress Developer
+I build invoice, document and site operations portals using Angular Signals, reusable forms and role-based access. I also work on login flows with React, Next.js and Keycloak.
+I built Vue.js dashboards for live monitoring, connected them to WebSockets and developed REST APIs with Node.js and Spring Boot.
+I maintained a production website and customized responsive pages, themes and plugins.
+
+About me
+I'm Nitin, a frontend developer based in Bengaluru. I like working on the parts of software where a small design decision can save someone a lot of effort, like reviewing a misread invoice or tracking a long-running AI request.
+Outside my enterprise work, I explore local-first software and tools that give people control over what AI can do on their behalf.
+Toolkit
+Education
+B.Tech in Computer Science & Engineering (AI & ML)
+Project constellation
+Every star is a project, tied to the tools I built it with.
+Point at a star or a tool, then click to open it.
+
+How I built this
+Plain HTML, CSS and JavaScript, with WebGL for the landscape at the top. No framework, because the page doesn't need one.
+The pixel shader
+The sunset is five flat images stacked at different depths, drawn at 720 × 350 and scaled up with hard edges. One fragment shader handles the sun, the moonlight, the ripples on the lake and the blocks that break away as you scroll.
+Faster first view
+A still sunset shows first, and the animated one replaces it once the page is ready. It draws in a background thread, so it can't hold up scrolling. Swapping Three.js for a small hand-written renderer removed most of the download. The 3D world does use Three.js, and only downloads when you switch it on.
+Lighthouse 13.9 mobile test on a local copy, December 2026. Medians of 9 runs before and 19 after. Scores ranged from 71 to 88 before. After, 14 runs scored 99 or 100 and five scored 73 to 84.
+Before
+After
+Performance score
+Page blocked
+Hero script
+Whole page, compressed
+Reduced motion
+If your device asks for less motion, the landscape holds still, content appears without sliding, and fireworks and shooting stars are left out. Goals and badges that need them are removed too, so nothing becomes impossible to finish.
+Keyboard support
+Every project can be opened without a mouse, and focus is always visible.
+Open the menu
+Move between open projects
+Switch between day and night
+Try the next style
+Read the page aloud
+Close any window
+100 styles, one page
+Every style is the same HTML with different variables, plus a short recipe that the garden, the constellation, the project icons and the 3D world are all drawn from. When you pick your own colours, a script adjusts the text until it has at least 4.5:1 contrast. Each style was designed once, for day or for night. The build works out the other half, and the sun in the artwork switches between them.
+Automated tests
+A Playwright script opens the page at five widths: 1440, 1024, 768, 390 and 320 pixels. At each one it checks that nothing overflows sideways, tries every filter and opens all
+projects. Separate checks cover the menu, search, project links, the games, the garden, languages, all 100 styles, their 3D worlds and what happens when WebGL is missing.
+
+Copy email
+Send a postcard about
+A role
+A project
+Just saying hi
+Send postcard
+Opens in your email app
+Back to top
+Email copied
+Need a break? Help the alien squash some bugs.
+Play
+Find the pairs and meet my projects.
+Open
+Bug Invaders
+Logo Match
+Explorer's log
+{} of {} badges earned.
+Badge earned: {}
+Start
+Move with ← → or drag. Firing is automatic.
+New round
+Moves
+
+Plant 3 things
+Bring on midday
+Talk to the alien
+Launch a firework
+Catch a UFO
+Night
+Day
+Defend the garden
+Plant
+Firework
+Say hi
+Weather: Clear
+Weather: Rain
+Weather: Snow
+Clear garden
+{}: done
+All goals done. Enjoy the rainbow!
+
+Score
+Best
+Wave
+Lives
+Coins
+Blaster
+Frost
+Rocket
+Tesla
+Fast shots at one target
+Slows down everything near it
+Slow, but hits a whole group
+Lightning jumps between enemies
+Stronger alien: {}
+Call the birds
+Birds ready in {}
+Next wave
+Speed ×2
+Pause
+Continue
+Leave
+Tap a square on the ground to build a sentry
+Not enough coins. This one costs {}.
+Upgrade for {}
+Sell for {}
+Top level
+Wave {} cleared
+Boss incoming: {}
+{} is down! +{} coins
+The garden fell
+You scored {} and reached wave {}.
+New best score!
+Try again
+Back to the garden
+Mega Bug
+Storm UFO
+The Deadline
+
+Hi, human!
+Drag the sun. I dare you.
+Tap the ground. Things grow.
+Three stars are hidden on this page.
+Press / for the secret menu.
+I also do Bug Invaders.
+That postcard won't write itself.
+Meow. That means hire Nitin.
+I nap on the build server.
+Beep. Watering plants.
+Zero errors found. Beep.
+Can't stop. Release day!
+Hop, hop, shipped.
+My big sibling fights bugs!
+Press Defend. We need help.
+Slow page? Not on my watch.
+I came for the lettuce.
+Careful, sharp code.
+I only bite bugs.
+
+Star hunter
+Find the three hidden stars
+Gardener
+Finish every goal in the pixel garden
+Defender
+Beat a boss in the garden
+Bug squasher
+Score 300 in Bug Invaders
+Sharp memory
+Clear a round of Logo Match
+Stargazer
+Open a project from the constellation
+Curious mind
+Look at five different projects
+Night owl
+Click the sun and switch to moonlight
+Good ears
+Turn on the sound
+Shape shifter
+Try ten different page styles
+Gem hunter
+Collect every gem in the 3D world
+Space traveller
+Fly to the end of the 3D world
+Wish maker
+Click the sky at the top
+
+Styles
+Colours
+Layout
+No style matches that.
+Palette
+Pick your own colour
+Light or dark
+Style's own
+Light
+Dark
+Pick your own background
+Project layout
+Ready-made mixes
+Card shape
+Moving artwork
+Hall of Styles
+Every look this page can wear, photographed. Pick one and the whole site changes.
+Enter the hall
+Close the hall
+View
+Wall
+Spiral
+Grid
+Wear this style
+Drag to spin it, scroll to move it
+Hall
+The hall couldn't be downloaded. Try again.
+Shuffle
+Reset
+Search 100 styles
+
+No matches
+Where to?
+Go to
+Do
+Project
+Play Bug Invaders
+Surprise me with a project
+Turn sound on / off
+Copy email address
+Download resume
+Browse all projects
+Enter the 3D world
+Change style and colours
+Open menu
+Close menu
+Change style
+Previous project
+Next project
+Close details
+Search projects
+
+Language
+Read aloud
+Language and read aloud
+Read this page
+Stop
+Previous
+Next
+Voice
+Speed
+More languages
+Project details are in English.
+Translate the rest on this device
+Translated by your browser, on this device
+Opens Google Translate in a new tab
+This device has no voice for this language.
+That language couldn't be loaded. Try again.
+
+Vendor invoice management and review.
+An offline AI engineering workspace.
+A local-first workspace for job applications.
+Local AI code review inside VS Code.
+Quality audits for signed-in web portals.
+A browser extension for debugging locally.
+A visual studio that exports application code.
+From uploaded documents to editable designs.
+Ask questions about PDFs and spreadsheets.
+A local archive for web research.
+An interface for asynchronous AI requests.
+Plain-language answers about solar operations.
+Document workflows connected to email.
+Permits, incidents and safety audits.
+Site quality records and approvals.
+Construction progress, from site to dashboard.
+Sustainability data collection and reporting.
+Equipment rental, billing and receivables.
+A control-room view of green hydrogen production.
+Solar fleet monitoring and maintenance.
+Budgets and spending for energy sites.
+Stock control across solar sites.
+A 3D view of solar construction progress.
+A real-time badminton platform.
+Configurable operations for multiple organizations.
+Project planning with confirmed AI actions.
+Booking and invoicing for small businesses.
+Appointment scheduling for service teams.
+Learn something, then teach it back.
+A private desktop CRM for counselors.
+A story-led fishing and sailing game.
+An offline cultivation RPG.
+A text RPG that accepts any action.
+A text life simulator in the John Wick world.

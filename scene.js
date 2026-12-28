@@ -45,12 +45,20 @@ function mount() {
     [offscreen],
   );
   const sendVisible = () =>
-    worker.postMessage({ visible: onScreen && !document.hidden });
+    worker.postMessage({
+      visible:
+        onScreen &&
+        !document.hidden &&
+        !document.documentElement.classList.contains("deep") &&
+        !document.documentElement.dataset.style,
+    });
   new IntersectionObserver(([entry]) => {
     onScreen = entry.isIntersecting;
     sendVisible();
   }).observe(hero);
   document.addEventListener("visibilitychange", sendVisible);
+  document.addEventListener("deep", sendVisible);
+  document.addEventListener("restyle", sendVisible);
   reduced.addEventListener("change", () =>
     worker.postMessage({ reduced: reduced.matches }),
   );

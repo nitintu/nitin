@@ -78,7 +78,9 @@ dialog.addEventListener("keydown", (event) => {
   if (event.key === "ArrowLeft") turn(-1);
   if (event.key === "ArrowRight") turn(1);
 });
-dialog.addEventListener("close", () => setAddress(""));
+dialog.addEventListener("close", () =>
+  setAddress(root.classList.contains("deep") ? "#3d" : ""),
+);
 function openLinked() {
   const project = projects.find((p) => location.hash === `#project/${slug(p)}`);
   if (project) showProject(project);
@@ -126,7 +128,7 @@ const commands = [
   {
     name: "Download resume",
     group: "Do",
-    run: () => document.querySelector(".resume").click(),
+    run: () => document.querySelector("#resume").click(),
   },
   {
     name: "Browse all projects",
@@ -137,7 +139,7 @@ const commands = [
     name: project.name,
     group: "Project",
     words: `${project.summary} ${project.stack} ${project.category}`,
-    image: project.image,
+    project,
     run: () => showProject(project),
   })),
 ];
@@ -164,7 +166,8 @@ function choose(index) {
 function search() {
   const words = query.value.toLowerCase().split(/\s+/).filter(Boolean);
   const score = ({ name, words: extra = "", group }) => {
-    const title = name.toLowerCase();
+    // Works in English and in the language on screen.
+    const title = `${t(name)} ${name}`.toLowerCase();
     const all = `${title} ${extra} ${group}`.toLowerCase();
     if (!words.every((word) => all.includes(word))) return 0;
     return words.length && title.startsWith(words[0])
@@ -180,8 +183,12 @@ function search() {
     ...options.map((command, i) => {
       const row = make("div", { id: `option-${i}` });
       row.setAttribute("role", "option");
-      if (command.image)
-        make("img", { src: command.image, alt: "", loading: "lazy" }, row);
+      if (command.project)
+        make(
+          "img",
+          { src: artFor(command.project), alt: "", loading: "lazy" },
+          row,
+        );
       else make("i", {}, row);
       make("span", { textContent: command.name }, row);
       make("em", { textContent: command.group }, row);
@@ -222,7 +229,7 @@ document.addEventListener("keydown", (event) => {
 // Bug Invaders: the alien fires by itself, the player only has to move.
 const game = document.querySelector("#game");
 const screen2d = game.querySelector("canvas");
-const pen = screen2d.getContext("2d");
+const pen = screen2d.getContext("2d", SMALL);
 const start = game.querySelector(".start");
 const banner = game.querySelector(".banner");
 const [scoreText, bestText, livesText] = game.querySelectorAll("output");
